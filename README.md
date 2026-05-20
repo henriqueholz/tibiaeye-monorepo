@@ -190,8 +190,9 @@ The Python bot: [tibiaeye](https://github.com/GGotha/tibiaeye)
 </table>
 
 ### 🎬 Live Map in action
+https://github.com/user-attachments/assets/8e9bb3d1-8de8-469c-93d9-e570ea73f73a
 
-![Live Map](https://github.com/user-attachments/assets/5d88f26b-6f87-41de-a52e-0fbac8cc9298)
+
 
 > *Real-time character position streamed from the bot via WebSocket, rendered on the Tibia world map.*
 
