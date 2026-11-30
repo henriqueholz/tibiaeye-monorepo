@@ -1,0 +1,4 @@
+[install]
+# Only install package versions that have been on the registry for at least 7 days
+# (in seconds). Most malicious releases are caught and pulled within that window.
+minimumReleaseAge = 604800
