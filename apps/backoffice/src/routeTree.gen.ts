@@ -9,31 +9,36 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index'
-import { Route as DashboardSubscriptionsIndexRouteImport } from './routes/dashboard/subscriptions/index'
-import { Route as DashboardLicensesIndexRouteImport } from './routes/dashboard/licenses/index'
-import { Route as DashboardApiKeysIndexRouteImport } from './routes/dashboard/api-keys/index'
-import { Route as DashboardUsersIdRouteImport } from './routes/dashboard/users/$id'
-import { Route as DashboardSubscriptionsRevenueRouteImport } from './routes/dashboard/subscriptions/revenue'
-import { Route as DashboardSubscriptionsPlansRouteImport } from './routes/dashboard/subscriptions/plans'
-import { Route as DashboardSettingsPricingRouteImport } from './routes/dashboard/settings/pricing'
-import { Route as DashboardSettingsFeaturesRouteImport } from './routes/dashboard/settings/features'
-import { Route as DashboardAnalyticsUsageRouteImport } from './routes/dashboard/analytics/usage'
-import { Route as DashboardAnalyticsPerformanceRouteImport } from './routes/dashboard/analytics/performance'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAnalyticsBotsOnlineRouteImport } from './routes/dashboard/analytics/bots-online'
+import { Route as DashboardAnalyticsPerformanceRouteImport } from './routes/dashboard/analytics/performance'
+import { Route as DashboardAnalyticsUsageRouteImport } from './routes/dashboard/analytics/usage'
+import { Route as DashboardApiKeysIndexRouteImport } from './routes/dashboard/api-keys/index'
+import { Route as DashboardLicensesIndexRouteImport } from './routes/dashboard/licenses/index'
+import { Route as DashboardSettingsFeaturesRouteImport } from './routes/dashboard/settings/features'
+import { Route as DashboardSettingsPricingRouteImport } from './routes/dashboard/settings/pricing'
+import { Route as DashboardSubscriptionsIndexRouteImport } from './routes/dashboard/subscriptions/index'
+import { Route as DashboardSubscriptionsPlansRouteImport } from './routes/dashboard/subscriptions/plans'
+import { Route as DashboardSubscriptionsRevenueRouteImport } from './routes/dashboard/subscriptions/revenue'
+import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index'
+import { Route as DashboardUsersIdRouteImport } from './routes/dashboard/users/$id'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -41,25 +46,21 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardUsersIndexRoute = DashboardUsersIndexRouteImport.update({
-  id: '/users/',
-  path: '/users/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSubscriptionsIndexRoute =
-  DashboardSubscriptionsIndexRouteImport.update({
-    id: '/subscriptions/',
-    path: '/subscriptions/',
+const DashboardAnalyticsBotsOnlineRoute =
+  DashboardAnalyticsBotsOnlineRouteImport.update({
+    id: '/analytics/bots-online',
+    path: '/analytics/bots-online',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardLicensesIndexRoute = DashboardLicensesIndexRouteImport.update({
-  id: '/licenses/',
-  path: '/licenses/',
+const DashboardAnalyticsPerformanceRoute =
+  DashboardAnalyticsPerformanceRouteImport.update({
+    id: '/analytics/performance',
+    path: '/analytics/performance',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardAnalyticsUsageRoute = DashboardAnalyticsUsageRouteImport.update({
+  id: '/analytics/usage',
+  path: '/analytics/usage',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardApiKeysIndexRoute = DashboardApiKeysIndexRouteImport.update({
@@ -67,21 +68,15 @@ const DashboardApiKeysIndexRoute = DashboardApiKeysIndexRouteImport.update({
   path: '/api-keys/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardUsersIdRoute = DashboardUsersIdRouteImport.update({
-  id: '/users/$id',
-  path: '/users/$id',
+const DashboardLicensesIndexRoute = DashboardLicensesIndexRouteImport.update({
+  id: '/licenses/',
+  path: '/licenses/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardSubscriptionsRevenueRoute =
-  DashboardSubscriptionsRevenueRouteImport.update({
-    id: '/subscriptions/revenue',
-    path: '/subscriptions/revenue',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardSubscriptionsPlansRoute =
-  DashboardSubscriptionsPlansRouteImport.update({
-    id: '/subscriptions/plans',
-    path: '/subscriptions/plans',
+const DashboardSettingsFeaturesRoute =
+  DashboardSettingsFeaturesRouteImport.update({
+    id: '/settings/features',
+    path: '/settings/features',
     getParentRoute: () => DashboardRoute,
   } as any)
 const DashboardSettingsPricingRoute =
@@ -90,29 +85,34 @@ const DashboardSettingsPricingRoute =
     path: '/settings/pricing',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardSettingsFeaturesRoute =
-  DashboardSettingsFeaturesRouteImport.update({
-    id: '/settings/features',
-    path: '/settings/features',
+const DashboardSubscriptionsIndexRoute =
+  DashboardSubscriptionsIndexRouteImport.update({
+    id: '/subscriptions/',
+    path: '/subscriptions/',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardAnalyticsUsageRoute = DashboardAnalyticsUsageRouteImport.update({
-  id: '/analytics/usage',
-  path: '/analytics/usage',
+const DashboardSubscriptionsPlansRoute =
+  DashboardSubscriptionsPlansRouteImport.update({
+    id: '/subscriptions/plans',
+    path: '/subscriptions/plans',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardSubscriptionsRevenueRoute =
+  DashboardSubscriptionsRevenueRouteImport.update({
+    id: '/subscriptions/revenue',
+    path: '/subscriptions/revenue',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardUsersIndexRoute = DashboardUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAnalyticsPerformanceRoute =
-  DashboardAnalyticsPerformanceRouteImport.update({
-    id: '/analytics/performance',
-    path: '/analytics/performance',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardAnalyticsBotsOnlineRoute =
-  DashboardAnalyticsBotsOnlineRouteImport.update({
-    id: '/analytics/bots-online',
-    path: '/analytics/bots-online',
-    getParentRoute: () => DashboardRoute,
-  } as any)
+const DashboardUsersIdRoute = DashboardUsersIdRouteImport.update({
+  id: '/users/$id',
+  path: '/users/$id',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -232,6 +232,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -239,11 +246,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -253,81 +260,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard/users/': {
-      id: '/dashboard/users/'
-      path: '/users'
-      fullPath: '/dashboard/users/'
-      preLoaderRoute: typeof DashboardUsersIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/subscriptions/': {
-      id: '/dashboard/subscriptions/'
-      path: '/subscriptions'
-      fullPath: '/dashboard/subscriptions/'
-      preLoaderRoute: typeof DashboardSubscriptionsIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/licenses/': {
-      id: '/dashboard/licenses/'
-      path: '/licenses'
-      fullPath: '/dashboard/licenses/'
-      preLoaderRoute: typeof DashboardLicensesIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/api-keys/': {
-      id: '/dashboard/api-keys/'
-      path: '/api-keys'
-      fullPath: '/dashboard/api-keys/'
-      preLoaderRoute: typeof DashboardApiKeysIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/users/$id': {
-      id: '/dashboard/users/$id'
-      path: '/users/$id'
-      fullPath: '/dashboard/users/$id'
-      preLoaderRoute: typeof DashboardUsersIdRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/subscriptions/revenue': {
-      id: '/dashboard/subscriptions/revenue'
-      path: '/subscriptions/revenue'
-      fullPath: '/dashboard/subscriptions/revenue'
-      preLoaderRoute: typeof DashboardSubscriptionsRevenueRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/subscriptions/plans': {
-      id: '/dashboard/subscriptions/plans'
-      path: '/subscriptions/plans'
-      fullPath: '/dashboard/subscriptions/plans'
-      preLoaderRoute: typeof DashboardSubscriptionsPlansRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/settings/pricing': {
-      id: '/dashboard/settings/pricing'
-      path: '/settings/pricing'
-      fullPath: '/dashboard/settings/pricing'
-      preLoaderRoute: typeof DashboardSettingsPricingRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/settings/features': {
-      id: '/dashboard/settings/features'
-      path: '/settings/features'
-      fullPath: '/dashboard/settings/features'
-      preLoaderRoute: typeof DashboardSettingsFeaturesRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/analytics/usage': {
-      id: '/dashboard/analytics/usage'
-      path: '/analytics/usage'
-      fullPath: '/dashboard/analytics/usage'
-      preLoaderRoute: typeof DashboardAnalyticsUsageRouteImport
+    '/dashboard/analytics/bots-online': {
+      id: '/dashboard/analytics/bots-online'
+      path: '/analytics/bots-online'
+      fullPath: '/dashboard/analytics/bots-online'
+      preLoaderRoute: typeof DashboardAnalyticsBotsOnlineRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/analytics/performance': {
@@ -337,11 +274,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAnalyticsPerformanceRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/analytics/bots-online': {
-      id: '/dashboard/analytics/bots-online'
-      path: '/analytics/bots-online'
-      fullPath: '/dashboard/analytics/bots-online'
-      preLoaderRoute: typeof DashboardAnalyticsBotsOnlineRouteImport
+    '/dashboard/analytics/usage': {
+      id: '/dashboard/analytics/usage'
+      path: '/analytics/usage'
+      fullPath: '/dashboard/analytics/usage'
+      preLoaderRoute: typeof DashboardAnalyticsUsageRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/api-keys/': {
+      id: '/dashboard/api-keys/'
+      path: '/api-keys'
+      fullPath: '/dashboard/api-keys/'
+      preLoaderRoute: typeof DashboardApiKeysIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/licenses/': {
+      id: '/dashboard/licenses/'
+      path: '/licenses'
+      fullPath: '/dashboard/licenses/'
+      preLoaderRoute: typeof DashboardLicensesIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/settings/features': {
+      id: '/dashboard/settings/features'
+      path: '/settings/features'
+      fullPath: '/dashboard/settings/features'
+      preLoaderRoute: typeof DashboardSettingsFeaturesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/settings/pricing': {
+      id: '/dashboard/settings/pricing'
+      path: '/settings/pricing'
+      fullPath: '/dashboard/settings/pricing'
+      preLoaderRoute: typeof DashboardSettingsPricingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/subscriptions/': {
+      id: '/dashboard/subscriptions/'
+      path: '/subscriptions'
+      fullPath: '/dashboard/subscriptions/'
+      preLoaderRoute: typeof DashboardSubscriptionsIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/subscriptions/plans': {
+      id: '/dashboard/subscriptions/plans'
+      path: '/subscriptions/plans'
+      fullPath: '/dashboard/subscriptions/plans'
+      preLoaderRoute: typeof DashboardSubscriptionsPlansRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/subscriptions/revenue': {
+      id: '/dashboard/subscriptions/revenue'
+      path: '/subscriptions/revenue'
+      fullPath: '/dashboard/subscriptions/revenue'
+      preLoaderRoute: typeof DashboardSubscriptionsRevenueRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/users/': {
+      id: '/dashboard/users/'
+      path: '/users'
+      fullPath: '/dashboard/users/'
+      preLoaderRoute: typeof DashboardUsersIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/users/$id': {
+      id: '/dashboard/users/$id'
+      path: '/users/$id'
+      fullPath: '/dashboard/users/$id'
+      preLoaderRoute: typeof DashboardUsersIdRouteImport
       parentRoute: typeof DashboardRoute
     }
   }

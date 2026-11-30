@@ -9,32 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TestMapRouteImport } from './routes/test-map'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as AuthSignupRouteImport } from './routes/auth/signup'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as TestMapRouteImport } from './routes/test-map'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
-import { Route as DashboardWorldIndexRouteImport } from './routes/dashboard/world/index'
-import { Route as DashboardSettingsIndexRouteImport } from './routes/dashboard/settings/index'
-import { Route as DashboardSessionsIndexRouteImport } from './routes/dashboard/sessions/index'
-import { Route as DashboardRoutesIndexRouteImport } from './routes/dashboard/routes/index'
-import { Route as DashboardProfitIndexRouteImport } from './routes/dashboard/profit/index'
-import { Route as DashboardLiveMapIndexRouteImport } from './routes/dashboard/live-map/index'
-import { Route as DashboardLicenseIndexRouteImport } from './routes/dashboard/license/index'
-import { Route as DashboardCompareIndexRouteImport } from './routes/dashboard/compare/index'
-import { Route as DashboardCharactersIndexRouteImport } from './routes/dashboard/characters/index'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthSignupRouteImport } from './routes/auth/signup'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAnalyticsIndexRouteImport } from './routes/dashboard/analytics/index'
-import { Route as DashboardRoutesRouteIdRouteImport } from './routes/dashboard/routes/$routeId'
+import { Route as DashboardCharactersIndexRouteImport } from './routes/dashboard/characters/index'
 import { Route as DashboardCharactersCharacterIdRouteImport } from './routes/dashboard/characters/$characterId'
+import { Route as DashboardCompareIndexRouteImport } from './routes/dashboard/compare/index'
+import { Route as DashboardLicenseIndexRouteImport } from './routes/dashboard/license/index'
+import { Route as DashboardLiveMapIndexRouteImport } from './routes/dashboard/live-map/index'
+import { Route as DashboardProfitIndexRouteImport } from './routes/dashboard/profit/index'
+import { Route as DashboardRoutesIndexRouteImport } from './routes/dashboard/routes/index'
+import { Route as DashboardRoutesRouteIdRouteImport } from './routes/dashboard/routes/$routeId'
+import { Route as DashboardSessionsIndexRouteImport } from './routes/dashboard/sessions/index'
+import { Route as DashboardSettingsIndexRouteImport } from './routes/dashboard/settings/index'
+import { Route as DashboardWorldIndexRouteImport } from './routes/dashboard/world/index'
+import { Route as DashboardCharactersCharacterIdConfigRouteImport } from './routes/dashboard/characters/$characterId.config'
 import { Route as DashboardSessionsSessionIdIndexRouteImport } from './routes/dashboard/sessions/$sessionId/index'
 import { Route as DashboardSessionsSessionIdTimelineRouteImport } from './routes/dashboard/sessions/$sessionId/timeline'
-import { Route as DashboardCharactersCharacterIdConfigRouteImport } from './routes/dashboard/characters/$characterId.config'
 
-const TestMapRoute = TestMapRouteImport.update({
-  id: '/test-map',
-  path: '/test-map',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -42,24 +42,9 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const AuthSignupRoute = AuthSignupRouteImport.update({
-  id: '/auth/signup',
-  path: '/auth/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
+const TestMapRoute = TestMapRouteImport.update({
+  id: '/test-map',
+  path: '/test-map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
@@ -67,44 +52,24 @@ const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   path: '/auth/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardWorldIndexRoute = DashboardWorldIndexRouteImport.update({
-  id: '/world/',
-  path: '/world/',
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/auth/signup',
+  path: '/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardSettingsIndexRoute = DashboardSettingsIndexRouteImport.update({
-  id: '/settings/',
-  path: '/settings/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSessionsIndexRoute = DashboardSessionsIndexRouteImport.update({
-  id: '/sessions/',
-  path: '/sessions/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardRoutesIndexRoute = DashboardRoutesIndexRouteImport.update({
-  id: '/routes/',
-  path: '/routes/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardProfitIndexRoute = DashboardProfitIndexRouteImport.update({
-  id: '/profit/',
-  path: '/profit/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardLiveMapIndexRoute = DashboardLiveMapIndexRouteImport.update({
-  id: '/live-map/',
-  path: '/live-map/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardLicenseIndexRoute = DashboardLicenseIndexRouteImport.update({
-  id: '/license/',
-  path: '/license/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardCompareIndexRoute = DashboardCompareIndexRouteImport.update({
-  id: '/compare/',
-  path: '/compare/',
+const DashboardAnalyticsIndexRoute = DashboardAnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCharactersIndexRoute =
@@ -113,9 +78,35 @@ const DashboardCharactersIndexRoute =
     path: '/characters/',
     getParentRoute: () => DashboardRoute,
   } as any)
-const DashboardAnalyticsIndexRoute = DashboardAnalyticsIndexRouteImport.update({
-  id: '/analytics/',
-  path: '/analytics/',
+const DashboardCharactersCharacterIdRoute =
+  DashboardCharactersCharacterIdRouteImport.update({
+    id: '/characters/$characterId',
+    path: '/characters/$characterId',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardCompareIndexRoute = DashboardCompareIndexRouteImport.update({
+  id: '/compare/',
+  path: '/compare/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardLicenseIndexRoute = DashboardLicenseIndexRouteImport.update({
+  id: '/license/',
+  path: '/license/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardLiveMapIndexRoute = DashboardLiveMapIndexRouteImport.update({
+  id: '/live-map/',
+  path: '/live-map/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProfitIndexRoute = DashboardProfitIndexRouteImport.update({
+  id: '/profit/',
+  path: '/profit/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRoutesIndexRoute = DashboardRoutesIndexRouteImport.update({
+  id: '/routes/',
+  path: '/routes/',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardRoutesRouteIdRoute = DashboardRoutesRouteIdRouteImport.update({
@@ -123,11 +114,26 @@ const DashboardRoutesRouteIdRoute = DashboardRoutesRouteIdRouteImport.update({
   path: '/routes/$routeId',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardCharactersCharacterIdRoute =
-  DashboardCharactersCharacterIdRouteImport.update({
-    id: '/characters/$characterId',
-    path: '/characters/$characterId',
-    getParentRoute: () => DashboardRoute,
+const DashboardSessionsIndexRoute = DashboardSessionsIndexRouteImport.update({
+  id: '/sessions/',
+  path: '/sessions/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSettingsIndexRoute = DashboardSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWorldIndexRoute = DashboardWorldIndexRouteImport.update({
+  id: '/world/',
+  path: '/world/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCharactersCharacterIdConfigRoute =
+  DashboardCharactersCharacterIdConfigRouteImport.update({
+    id: '/config',
+    path: '/config',
+    getParentRoute: () => DashboardCharactersCharacterIdRoute,
   } as any)
 const DashboardSessionsSessionIdIndexRoute =
   DashboardSessionsSessionIdIndexRouteImport.update({
@@ -140,12 +146,6 @@ const DashboardSessionsSessionIdTimelineRoute =
     id: '/sessions/$sessionId/timeline',
     path: '/sessions/$sessionId/timeline',
     getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardCharactersCharacterIdConfigRoute =
-  DashboardCharactersCharacterIdConfigRouteImport.update({
-    id: '/config',
-    path: '/config',
-    getParentRoute: () => DashboardCharactersCharacterIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -305,11 +305,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/test-map': {
-      id: '/test-map'
-      path: '/test-map'
-      fullPath: '/test-map'
-      preLoaderRoute: typeof TestMapRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -319,32 +319,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard/': {
-      id: '/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/auth/signup': {
-      id: '/auth/signup'
-      path: '/auth/signup'
-      fullPath: '/auth/signup'
-      preLoaderRoute: typeof AuthSignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
+    '/test-map': {
+      id: '/test-map'
+      path: '/test-map'
+      fullPath: '/test-map'
+      preLoaderRoute: typeof TestMapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/forgot-password': {
@@ -354,67 +333,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/world/': {
-      id: '/dashboard/world/'
-      path: '/world'
-      fullPath: '/dashboard/world/'
-      preLoaderRoute: typeof DashboardWorldIndexRouteImport
-      parentRoute: typeof DashboardRoute
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard/settings/': {
-      id: '/dashboard/settings/'
-      path: '/settings'
-      fullPath: '/dashboard/settings/'
-      preLoaderRoute: typeof DashboardSettingsIndexRouteImport
-      parentRoute: typeof DashboardRoute
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/auth/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/dashboard/sessions/': {
-      id: '/dashboard/sessions/'
-      path: '/sessions'
-      fullPath: '/dashboard/sessions/'
-      preLoaderRoute: typeof DashboardSessionsIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/routes/': {
-      id: '/dashboard/routes/'
-      path: '/routes'
-      fullPath: '/dashboard/routes/'
-      preLoaderRoute: typeof DashboardRoutesIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/profit/': {
-      id: '/dashboard/profit/'
-      path: '/profit'
-      fullPath: '/dashboard/profit/'
-      preLoaderRoute: typeof DashboardProfitIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/live-map/': {
-      id: '/dashboard/live-map/'
-      path: '/live-map'
-      fullPath: '/dashboard/live-map/'
-      preLoaderRoute: typeof DashboardLiveMapIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/license/': {
-      id: '/dashboard/license/'
-      path: '/license'
-      fullPath: '/dashboard/license/'
-      preLoaderRoute: typeof DashboardLicenseIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/compare/': {
-      id: '/dashboard/compare/'
-      path: '/compare'
-      fullPath: '/dashboard/compare/'
-      preLoaderRoute: typeof DashboardCompareIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/characters/': {
-      id: '/dashboard/characters/'
-      path: '/characters'
-      fullPath: '/dashboard/characters/'
-      preLoaderRoute: typeof DashboardCharactersIndexRouteImport
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/analytics/': {
@@ -424,11 +361,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAnalyticsIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/routes/$routeId': {
-      id: '/dashboard/routes/$routeId'
-      path: '/routes/$routeId'
-      fullPath: '/dashboard/routes/$routeId'
-      preLoaderRoute: typeof DashboardRoutesRouteIdRouteImport
+    '/dashboard/characters/': {
+      id: '/dashboard/characters/'
+      path: '/characters'
+      fullPath: '/dashboard/characters/'
+      preLoaderRoute: typeof DashboardCharactersIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/characters/$characterId': {
@@ -437,6 +374,76 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/characters/$characterId'
       preLoaderRoute: typeof DashboardCharactersCharacterIdRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/compare/': {
+      id: '/dashboard/compare/'
+      path: '/compare'
+      fullPath: '/dashboard/compare/'
+      preLoaderRoute: typeof DashboardCompareIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/license/': {
+      id: '/dashboard/license/'
+      path: '/license'
+      fullPath: '/dashboard/license/'
+      preLoaderRoute: typeof DashboardLicenseIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/live-map/': {
+      id: '/dashboard/live-map/'
+      path: '/live-map'
+      fullPath: '/dashboard/live-map/'
+      preLoaderRoute: typeof DashboardLiveMapIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/profit/': {
+      id: '/dashboard/profit/'
+      path: '/profit'
+      fullPath: '/dashboard/profit/'
+      preLoaderRoute: typeof DashboardProfitIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/routes/': {
+      id: '/dashboard/routes/'
+      path: '/routes'
+      fullPath: '/dashboard/routes/'
+      preLoaderRoute: typeof DashboardRoutesIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/routes/$routeId': {
+      id: '/dashboard/routes/$routeId'
+      path: '/routes/$routeId'
+      fullPath: '/dashboard/routes/$routeId'
+      preLoaderRoute: typeof DashboardRoutesRouteIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/sessions/': {
+      id: '/dashboard/sessions/'
+      path: '/sessions'
+      fullPath: '/dashboard/sessions/'
+      preLoaderRoute: typeof DashboardSessionsIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/settings/': {
+      id: '/dashboard/settings/'
+      path: '/settings'
+      fullPath: '/dashboard/settings/'
+      preLoaderRoute: typeof DashboardSettingsIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/world/': {
+      id: '/dashboard/world/'
+      path: '/world'
+      fullPath: '/dashboard/world/'
+      preLoaderRoute: typeof DashboardWorldIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/characters/$characterId/config': {
+      id: '/dashboard/characters/$characterId/config'
+      path: '/config'
+      fullPath: '/dashboard/characters/$characterId/config'
+      preLoaderRoute: typeof DashboardCharactersCharacterIdConfigRouteImport
+      parentRoute: typeof DashboardCharactersCharacterIdRoute
     }
     '/dashboard/sessions/$sessionId/': {
       id: '/dashboard/sessions/$sessionId/'
@@ -451,13 +458,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/sessions/$sessionId/timeline'
       preLoaderRoute: typeof DashboardSessionsSessionIdTimelineRouteImport
       parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/characters/$characterId/config': {
-      id: '/dashboard/characters/$characterId/config'
-      path: '/config'
-      fullPath: '/dashboard/characters/$characterId/config'
-      preLoaderRoute: typeof DashboardCharactersCharacterIdConfigRouteImport
-      parentRoute: typeof DashboardCharactersCharacterIdRoute
     }
   }
 }
